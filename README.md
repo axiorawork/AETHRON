@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
+  <img src="public/sequence1/ezgif-frame-001.jpg" alt="AETHRON 3D Cinematic Experience" width="100%" />
 
-## Getting Started
+  <h1>AETHRON</h1>
+  <p><strong>A Pure Cinematic 3D Scrollytelling Experience</strong></p>
+</div>
 
-First, run the development server:
+<br />
 
+AETHRON is a futuristic 3D web experience that pushes the boundaries of digital storytelling. Instead of traditional web sections, this project utilizes a massive, single-page scroll container (`1500vh`) to fluidly scrub through over 560 pre-rendered 3D frames, creating an unbroken, cinematic movie entirely controlled by the user's scroll.
+
+Built to emulate the premium, ultra-smooth product reveals seen on high-end tech sites (like Apple's AirPods pages), AETHRON blends immersive visual art with advanced frontend engineering.
+
+## ✨ Features
+
+- **Pure Cinematic Scrollytelling:** No rigid layout blocks. The entire page is a fluid 3D cinematic animation linked directly to your scroll wheel.
+- **Three-Part Narrative Sequence:** Seamlessly interpolates between three distinct 3D environments:
+  - *Sequence 1:* Approaching the giant golden door.
+  - *Sequence 2:* Exploring the futuristic luxury corridor.
+  - *Sequence 3:* Driving a futuristic supercar toward a sci-fi city.
+- **High-Performance Canvas Engine:** Uses the HTML5 Canvas API coupled with `requestAnimationFrame` for buttery-smooth 60fps rendering.
+- **Dynamic Preloading System:** Custom hooks to intelligently load sequence frames before initiating the experience.
+- **Hardware-Accelerated Blending:** Flawless crossfades between the three image sequences using Framer Motion and optimized overlapping opacities.
+
+## 🛠️ Technology Stack
+
+- **Framework:** [Next.js 15 (App Router)](https://nextjs.org/)
+- **Core Engine:** HTML5 `<canvas>`, Vanilla JS
+- **Scroll Interpolation:** [Lenis](https://lenis.darkroom.engineering/) (Virtual Scroll)
+- **Animation Orchestration:** [Framer Motion](https://www.framer.com/motion/)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+
+## 🚀 Getting Started
+
+To run this futuristic experience locally:
+
+### 1. Clone the repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/yourusername/aethron-3d.git
+cd aethron-3d
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install dependencies
+```bash
+npm install
+# or yarn install, pnpm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Provide Image Sequences
+*(Note: Due to the size of hundreds of high-res 3D frames, they are managed in the `public/` folder).*
+Ensure you have three sequence folders containing your `.jpg` or `.webp` frames:
+- `public/sequence1/`
+- `public/sequence2/`
+- `public/sequence3/`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. Run the development server
+```bash
+npm run dev
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000) with your browser to experience the journey.
 
-To learn more about Next.js, take a look at the following resources:
+## 🧠 Architecture Highlights
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Overcoming Framer Motion + Lenis Limitation:** Standard `useScroll` from Framer Motion doesn't natively capture Lenis virtual scroll ticks. The engine solves this by wiring Lenis's `onProgress` callback directly into a Framer `useMotionValue`, perfectly syncing the canvas redraw loop to the virtual scroll inertia.
+- **Retina-Ready Object Cover:** The canvas automatically scales via `window.devicePixelRatio` to guarantee crisp rendering on 4K/Retina displays, maintaining cinematic framing via a custom `object-cover` scaling algorithm.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+*Designed as a visionary interactive art piece. Not affiliated with a real-world brand.*
